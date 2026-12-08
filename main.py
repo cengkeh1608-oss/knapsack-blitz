@@ -189,8 +189,10 @@ def solve_case(items, W):
 
 
 def main():
-    name = os.listdir("/input")[0]
-    with open("/input/" + name, "rb") as f:
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    name = os.listdir(in_dir)[0]
+    with open(in_dir + "/" + name, "rb") as f:
         data = f.read()
     nums = list(map(int, data.split()))
     T = nums[0]
@@ -205,7 +207,7 @@ def main():
         idx = end
         out.append(str(solve_case(items, W)))
     stem = name.rsplit(".", 1)[0] if "." in name else name
-    with open("/output/" + stem + ".out", "wb") as f:
+    with open(out_dir + "/" + stem + ".out", "wb") as f:
         f.write(("\n".join(out) + "\n").encode())
 
 
